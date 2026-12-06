@@ -1,0 +1,75 @@
+#home-view[hidden], #query[hidden], #ask[hidden] { display: none; }
+.back-guide { display: inline-block; margin-bottom: 18px; color: #315c45; text-underline-offset: 4px; }
+.signpost {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 40px 16px 60px;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 40%, #28473e, #142a25 74%);
+}
+.signpost::before, .signpost::after { content: ""; position: absolute; left: 50%; z-index: -1; }
+.signpost::before {
+  top: 22px; bottom: 34px; width: 14px; border-radius: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #43584f, #c1cfc2 44%, #819b89 67%, #405649);
+}
+.signpost::after {
+  bottom: 26px; width: 92px; height: 15px; border-radius: 50%;
+  transform: translateX(-50%); background: #819b8990;
+}
+.road-sign {
+  --direction: 1;
+  --shape: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+  width: min(43%, 340px);
+  position: relative;
+  justify-self: start;
+  margin-left: calc(50% + 3px);
+  color: #1b362a;
+  text-decoration: none;
+  transform-origin: left center;
+  transform: perspective(650px) rotateY(-13deg) rotateZ(-3deg);
+  transition: transform .28s ease, filter .28s ease;
+}
+.road-sign:nth-child(even) {
+  --direction: -1;
+  --shape: polygon(15% 0, 100% 0, 100% 100%, 15% 100%, 0 50%);
+  justify-self: end;
+  margin-left: 0;
+  margin-right: calc(50% + 3px);
+  transform-origin: right center;
+  transform: perspective(650px) rotateY(13deg) rotateZ(3deg);
+}
+.road-sign::before {
+  content: ""; position: absolute; inset: 0; clip-path: var(--shape);
+  background: #4d7663;
+  transform: translate(calc(6px * var(--direction)), 7px);
+  transition: transform .28s ease;
+}
+.sign-face {
+  position: relative; display: grid; align-content: center; gap: 4px;
+  min-height: 90px; padding: 12px 16% 12px 10%;
+  clip-path: var(--shape); background: linear-gradient(155deg, #e2edda, #9abca6);
+}
+.road-sign:nth-child(even) .sign-face { padding-inline: 16% 10%; }
+.sign-face strong { font-size: clamp(1rem, 2.5vw, 1.42rem); }
+.sign-face small { font-size: .85rem; }
+.road-sign:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: perspective(650px) translateY(-5px) scale(1.055) rotateY(calc(-21deg * var(--direction)));
+  filter: drop-shadow(0 0 14px #d7f3beaa);
+}
+.road-sign:is(:hover, :focus-visible)::before { transform: translate(calc(8px * var(--direction)), 12px); }
+.road-sign:focus-visible { outline: 2px solid #f6ffe5; outline-offset: 5px; }
+@media (max-width: 600px) {
+  .signpost { gap: 19px; }
+  .road-sign { width: 47%; }
+  .sign-face { min-height: 80px; }
+  .sign-face small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road-sign, .road-sign::before { transition: none; }
+  .road-sign:is(:hover, :focus-visible) { transform: none; }
+}
