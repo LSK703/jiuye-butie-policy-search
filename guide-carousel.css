@@ -1,0 +1,73 @@
+.guide-carousel { position: relative; }
+.guide-stage {
+  --travel: 79%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 66%);
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 28px 0 38px;
+  background: #e9efea;
+  touch-action: pan-y;
+}
+.guide-stage .guide-card {
+  grid-area: 1 / 1;
+  z-index: 2;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 38px);
+  text-align: left;
+  border-top: 3px solid #345d49;
+  box-shadow: 0 14px 32px #16352824;
+  transform: translateX(0);
+  transition: transform .48s cubic-bezier(.22,.7,.2,1), filter .48s;
+}
+.guide-stage .guide-card h3 { margin-top: 0; }
+.guide-stage .guide-card[data-position="previous"] {
+  transform: perspective(950px) translateX(calc(-1 * var(--travel))) rotateY(22deg) scale(.84);
+}
+.guide-stage .guide-card[data-position="next"] {
+  transform: perspective(950px) translateX(var(--travel)) rotateY(-22deg) scale(.84);
+}
+.guide-stage .guide-card[aria-hidden="true"] { z-index: 1; filter: brightness(.85); }
+.guide-sample { margin-top: 21px; padding: 12px; background: #f4f7f3; border: 1px solid #dce5dd; }
+.sample-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guide-sample :is(.sample-line,.sample-fields span) {
+  display: block;
+  padding: 5px 9px;
+  background: white;
+  border: 1px solid #d5dfd5;
+  color: #435d4e;
+  font-size: .88rem;
+}
+.sample-line + *, .sample-fields + * { margin-top: 7px; }
+.sample-line small { float: right; color: #526e5d; }
+.guide-stage .guide-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.guide-prev { left: 3%; }
+.guide-next { right: 3%; }
+.guide-arrow span { width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.guide-prev span { transform: rotate(-135deg); }
+.guide-dots { display: flex; justify-content: center; margin-top: 12px; }
+.guide-dots button { display: grid; place-items: center; width: 32px; height: 36px; padding: 0; border: 0; background: transparent; }
+.guide-dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #83978a; }
+.guide-dots button[aria-current]::after { width: 18px; border-radius: 5px; background: #315c45; }
+.guide-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.guide-carousel :focus-visible { outline: 2px solid #315c45; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .guide-stage { --travel: 94%; grid-template-columns: minmax(0, 77%); padding-block: 22px 28px; }
+  .guide-prev { left: 3px; }
+  .guide-next { right: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .guide-stage .guide-card { transition: none; } }
