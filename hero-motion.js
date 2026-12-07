@@ -56,7 +56,6 @@
         wind += paper(p, vec2(0.733,0.204), vec2(0.047,0.065), 1.4, 0.009);
         wind += paper(p, vec2(0.662,0.310), vec2(0.078,0.069), 2.2, 0.010);
         wind += paper(p, vec2(0.401,0.460), vec2(0.073,0.089), 3.6, 0.011);
-        wind += paper(p, vec2(0.818,0.785), vec2(0.139,0.159), 4.9, 0.013);
         wind += paper(p, vec2(0.512,0.807), vec2(0.105,0.101), 5.5, 0.011);
 
         // The coat is anchored at the shoulders. The loose hem moves last.
@@ -64,10 +63,6 @@
         float fold = sin(time * 1.04 - p.x * 17.0 + p.y * 3.0);
         wind += coat * vec2(0.009 * fold, 0.018 * fold);
 
-        // Keep the face still and give the windward crown a small, quick response.
-        float hair = feather(p, vec2(0.507,0.272), vec2(0.054,0.052));
-        float strands = sin(time * 3.1 + p.x * 64.0);
-        wind += hair * vec2(0.0038 * strands, 0.0047 * sin(time * 2.6 + p.x * 48.0));
         gl_FragColor = texture2D(photo, p + wind);
       }
     `));
