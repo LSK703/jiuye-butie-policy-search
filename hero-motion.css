@@ -1,0 +1,13 @@
+.hero-photo {
+  transform-origin: 66% 45%;
+  animation: cover-breath 13s cubic-bezier(.44, .05, .56, .95) infinite alternate;
+}
+.hero-motion-canvas { width: 100%; height: 100%; display: block; }
+.hero-motion-canvas[hidden] { display: none; }
+@keyframes cover-breath {
+  from { transform: scale(1); }
+  to { transform: translate(-.8%, .6%) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { animation: none; }
+}
