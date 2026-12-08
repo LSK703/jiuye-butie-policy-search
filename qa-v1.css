@@ -1,0 +1,28 @@
+.qa-nav { padding: 8px 0; background: transparent; border: 0; color: #315c45; font-size: 14px; }
+.qa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 12; display: flex; align-items: center; gap: 9px; border-radius: 30px; box-shadow: 0 5px 20px #12352828; }
+.qa-float span { color: #315c45; background: #f0f3e9; border-radius: 50%; width: 27px; height: 27px; display: grid; place-items: center; }
+.qa-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(460px, 100vw); height: 100dvh; max-height: none; max-width: none; padding: 0; border: 0; background: #f7f8f4; color: #24322b; box-shadow: -16px 0 60px #172d2426; }
+.qa-dialog[open] { display: flex; flex-direction: column; }
+.qa-dialog::backdrop { background: #18292369; }
+.qa-dialog [hidden], .qa-dialog .qa-form[hidden] { display: none; }
+.qa-dialog .qa-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 23px; background: white; border-bottom: 1px solid #d9e2d8; }
+.qa-header h2 { margin: 0; font-size: 1.4rem; }
+.qa-header p { margin: 4px 0 0; font-size: .9rem; }
+#qa-close, #qa-scope { background: transparent; color: #315c45; }
+#qa-close { padding: 3px 12px; font-size: 1.5rem; border: 0; }
+.qa-body { overflow: auto; flex: 1; padding: 18px 22px; }
+.qa-body a { color: #2d5b43; text-underline-offset: 3px; }
+.qa-message { margin: 0 0 14px; padding: 12px 15px; border: 1px solid #d9e2d8; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+.qa-user { background: #e7efe6; margin-left: 32px; }
+.qa-message ol { padding-left: 22px; margin-bottom: 0; font-size: .9rem; }
+.qa-form { padding: 14px 22px 22px; background: white; border-top: 1px solid #d9e2d8; display: grid; gap: 8px; }
+.qa-form label { margin: 0; }
+.qa-form textarea { min-height: 64px; max-height: 22vh; }
+#qa-send { justify-self: end; }
+#qa-scope { text-align: left; padding: 6px 10px; font-size: .85rem; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .qa-nav { display: none; } }
+
+.qa-service-note { margin: 0 0 14px; padding: 12px 15px; color: #50685a; border: 1px solid #d9e2d8; background: #edf2e9; }
+#qa-send:disabled { opacity: .55; cursor: not-allowed; }
+.qa-float:focus-visible { outline: 2px solid #172d24; outline-offset: 3px; }
+ .site-nav nav .qa-nav { margin: 0; align-self: center; }
